@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Test</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #1e2a44; /* Dark slate background for contrast */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        .vibe-btn {
+            background: transparent;
+            color: #00f3ff;
+            font-size: 1.5rem;
+            font-weight: 800;
+            padding: 1.2rem 3rem;
+            border: 3px solid #00f3ff;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            outline: none;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+            text-shadow: 0 0 5px rgba(0, 243, 255, 0.5);
+        }
+
+        .vibe-btn:hover {
+            background-color: #00f3ff;
+            color: #0f172a;
+            box-shadow: 0 0 25px #00f3ff, 0 0 50px #00f3ff, 0 0 100px #00f3ff;
+            transform: scale(1.05) translateY(-2px);
+            text-shadow: none;
+            border-color: #00f3ff;
+        }
+
+        .vibe-btn:active {
+            transform: scale(0.95) translateY(0);
+            box-shadow: 0 0 15px #00f3ff, 0 0 30px #00f3ff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <button class="vibe-btn" id="confettiBtn">Vibe Check</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        const btn = document.getElementById('confettiBtn');
+
+        btn.addEventListener('click', (e) => {
+            // Get button position to spawn confetti from the button center
+            const rect = btn.getBoundingClientRect();
+            const x = (rect.left + rect.width / 2) / window.innerWidth;
+            const y = (rect.top + rect.height / 2) / window.innerHeight;
+
+            confetti({
+                particleCount: 150,
+                spread: 100,
+                origin: { x: x, y: y },
+                colors: ['#00f3ff', '#bd00ff', '#ffffff', '#ffe600'],
+                scalar: 1.2,
+                gravity: 0.8,
+                drift: 0,
+                ticks: 300
+            });
+        });
+    </script>
+</body>
+</html>
